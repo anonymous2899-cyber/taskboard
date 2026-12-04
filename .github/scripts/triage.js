@@ -16,7 +16,7 @@ function triage(fields) {
   const labels = [];
   const problems = [];
   if(SEVERITIES.includes(fields['Severity'])) {
-    labels.push(`severrity: ${fields['Severity'].toLowerCase()}`);
+    labels.push(`severity: ${fields['Severity'].toLowerCase()}`);
   } else {
     problems.push('Pick a **Severity**.');
   }
@@ -24,7 +24,7 @@ function triage(fields) {
     problems.push('**Versiom** must look like `1.4.2`.');
   }
   if ((fields['Steps to reproduce'] || '').length < 20) {
-    problem.push('**Steps tp reproduce** needs more detail.');
+    problems.push('**Steps tp reproduce** needs more detail.');
   }
   labels.push(problems.length ? 'needs-info' : 'triaged');
   return { labels, problems };
