@@ -1,0 +1,25 @@
+name: Bug report
+description: Report something that is not working
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [Critical, High, Medium, Low]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: version
+      placeholder: 1.4.2
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
